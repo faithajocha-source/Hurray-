@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faith's To-Do List</title>
+  <link rel="stylesheet" href="TDL.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Faith's To-Do List</h1>
+
+    
+    <div class="input-area">
+      <input class="input" type="text" id="taskInput" placeholder="Enter a new task">
+      <button id="addBtn">Add</button>
+    </div>
+
+    
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const addBtn = document.getElementById('addBtn');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    addBtn.addEventListener('click', addTask);
+    taskInput.addEventListener('keypress', e => { if (e.key === 'Enter') addTask(); });
+
+    function addTask() {
+      const task = taskInput.value.trim();
+      if (task === '') return;
+
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span class="task-text">${task}</span>
+        <div class="actions">
+          <button class="done">Done</button>
+          <button class="delete">Delete</button>
+        </div>
+      `;
+
+      li.querySelector('.done').addEventListener('click', () => {
+        li.querySelector('.task-text').classList.toggle('completed');
+      });
+
+      li.querySelector('.delete').addEventListener('click', () => {
+        li.remove();
+      });
+
+      taskList.appendChild(li);
+      taskInput.value = '';
+    }
+  </script>
+</body>
+</html>
